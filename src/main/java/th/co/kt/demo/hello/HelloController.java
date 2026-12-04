@@ -9,7 +9,7 @@ import th.co.kt.demo.hello.dto.HelloResponse;
 
 @RestController
 @RequestMapping("/hello")
-public class HelloClontroller {
+public class HelloController {
 
     @Autowired
     private HelloService service;

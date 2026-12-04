@@ -16,7 +16,7 @@ import java.util.Date;
 import java.util.Optional;
 
 @Service
-public class TokenService {
+public class JwtService {
 
     @Value("${app.jwt.secret}")
     private String secret;
@@ -31,6 +31,7 @@ public class TokenService {
 
         //Generate Token
         JWTCreator.Builder builder = JWT.create().withIssuer(issuer)
+                .withSubject(user.getEmail())
                 .withClaim("id", user.getId()).withExpiresAt(exp);
 
         if (StringUtils.isNotEmpty(user.getFirstName())) {
@@ -51,9 +52,7 @@ public class TokenService {
         }
     }
 
-
     private Algorithm algorithm(){
         return Algorithm.HMAC256(secret);
     }
-
 }
