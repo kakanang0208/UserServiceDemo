@@ -1,15 +1,10 @@
 spring:
   application:
     name: backend
-  datasource:
-    password: Demo123
-    url: jdbc:postgresql://localhost:5431/demo
-    username: Demo
-  jpa:
-    hibernate:
-      ddl-auto: update
+  profiles:
+    active: local
 
 app:
   jwt:
-    secret: k@secret#001
+    secret: ${SECRET_KEY}
     issuer: NaNDemo!
