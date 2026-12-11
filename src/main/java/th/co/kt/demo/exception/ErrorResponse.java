@@ -1,36 +1,32 @@
 package th.co.kt.demo.exception;
 
+
+import lombok.Getter;
+import lombok.Setter;
+import org.springframework.http.HttpStatus;
+
 import java.time.LocalDateTime;
 
+@Getter
+@Setter
 public class ErrorResponse {
 
     private LocalDateTime timeStamp = LocalDateTime.now();
 
-    private int status;
+    private HttpStatus status;
 
     private String error;
 
-    public LocalDateTime getTimeStamp() {
-        return timeStamp;
+    private String message;
+
+    public ErrorResponse() {
+    }
+
+    public ErrorResponse(HttpStatus status, String errorCode, String message) {
     }
 
     public void setTimeStamp(LocalDateTime timeStamp) {
         this.timeStamp = timeStamp;
     }
 
-    public int getStatus() {
-        return status;
-    }
-
-    public void setStatus(int status) {
-        this.status = status;
-    }
-
-    public String getError() {
-        return error;
-    }
-
-    public void setError(String error) {
-        this.error = error;
-    }
 }

@@ -12,18 +12,18 @@ import th.co.kt.demo.user.dto.RegisterRequest;
 import th.co.kt.demo.user.dto.RegisterResponse;
 
 @RestController
-@RequestMapping("/user")
+@RequestMapping("/api")
 public class UserController {
 
     @Autowired
     private UserService service;
 
-    @PostMapping("/register")
+    @PostMapping("/auth/register")
     public RegisterResponse register(@RequestBody RegisterRequest request) throws UserException {
         return service.register(request);
     }
 
-    @PostMapping("/login")
+    @PostMapping("/auth/login")
     public LoginResponse login(@RequestBody LoginRequest request) throws UserException {
         return service.login(request);
     }
