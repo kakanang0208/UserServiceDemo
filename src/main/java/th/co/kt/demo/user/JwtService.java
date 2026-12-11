@@ -11,9 +11,12 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import th.co.kt.demo.user.repository.User;
 
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Optional;
+import java.util.TimeZone;
 
 @Service
 public class JwtService {
@@ -24,15 +27,14 @@ public class JwtService {
     @Value("${app.jwt.issuer}")
     private String issuer;
 
-    public String tokenizer(User user){
-        Calendar day = Calendar.getInstance();
-        day.add(Calendar.MINUTE, 60);
-        Date exp = day.getTime();
+    private static final ZoneId zoneId = ZoneId.of("Asia/Bangkok");
 
-        //Generate Token
+    public String tokenizer(User user, LocalDateTime expiresAt) {
+        Date expire = Date.from(expiresAt.atZone(zoneId).toInstant());
         JWTCreator.Builder builder = JWT.create().withIssuer(issuer)
                 .withSubject(user.getEmail())
-                .withClaim("id", user.getId()).withExpiresAt(exp);
+                .withClaim("id", user.getId())
+                .withExpiresAt(expire);
 
         if (StringUtils.isNotEmpty(user.getFirstName())) {
             builder.withClaim("name", user.getFirstName());
@@ -54,5 +56,9 @@ public class JwtService {
 
     private Algorithm algorithm(){
         return Algorithm.HMAC256(secret);
+    }
+
+    public LocalDateTime getExpirationDate() {
+        return LocalDateTime.now(ZoneId.of("Asia/Bangkok")).plusHours(1);
     }
 }
